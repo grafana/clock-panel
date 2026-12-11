@@ -25,7 +25,7 @@ jobs:
           github_app: grafana-pr-automation
       - name: 'Get vault secrets'
         id: vault-secrets
-        uses: grafana/shared-workflows/actions/get-vault-secrets@b1ec01ab2a1a6ba0b0dc6643ccefc498a98a3654 # main
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
             # Vault secret paths:
             # - ci/repo/grafana/clock-panel/grafana-frontend-crowdin-token
@@ -34,7 +34,7 @@ jobs:
       - name: Download from Crowdin
         uses: grafana/grafana-github-actions/crowdin-download@af3213823a725b60b60947211de51d0fa3959391 # main
         with:
-          crowdin_token: ${{ env.CROWDIN_TOKEN }}
+          crowdin_token: ${{ fromJSON(steps.vault-secrets.outputs.secrets).CROWDIN_TOKEN }}
           crowdin_project_id: 36
           pr_labels: 'i18n'
           github_board_id: 76 # Plugins Platform / Grafana Community project
